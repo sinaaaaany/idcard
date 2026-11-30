@@ -1,0 +1,236 @@
+/* ==========================================================================
+   CUSTOM BRAND THEME OVERRIDES & FULL RESPONSIVE POLISH
+   Exact font style, font sizes, button sizes, and positions matching reference,
+   with full-page width on desktop and clean mobile/tablet responsiveness.
+   ========================================================================== */
+
+:root {
+    --p-primary: #13159f !important;
+    --p-secondary: #64748B !important;
+    --p-accent: #040684 !important;
+    --p-bg: #f1f5f9 !important;
+    --p-card-bg: #ffffff !important;
+    --p-text: #0F172A !important;
+    --p-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    --p-grad-start: #13159f !important;
+    --p-grad-mid: #13159f !important;
+    --p-grad-end: #040684 !important;
+}
+
+/* Prevent horizontal overflow and ensure grid children shrink safely */
+html,
+body.portfolio-body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.vkard-top-bar,
+.vkard-wrapper,
+.vkard-cobalt-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.vkard-wrapper > *,
+.vkard-card,
+.vkard-center-col,
+.vkard-right-col {
+    min-width: 0;
+}
+
+.vkard-name {
+    flex-wrap: wrap;
+}
+
+/* Profile Cover Banner: Custom IT & Tech Theme */
+.vkard-cover-banner {
+    background: #070B16 !important;
+}
+
+.vkard-cover-banner .vkard-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Center-align Share Profile button after removing Save Contact */
+.vkard-action-buttons-row {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.vkard-btn-share-profile {
+    width: 100% !important;
+    max-width: 240px !important;
+    margin: 0 auto !important;
+}
+
+/* Ensure deleted sections stay hidden even if editor buffer restores old HTML */
+.vkard-right-col,
+.vkard-cobalt-footer {
+    display: none !important;
+}
+
+/* Desktop Layout (>= 1025px) - 2 Columns */
+@media (min-width: 1025px) {
+    body.portfolio-body {
+        padding: 22px 24px 50px !important;
+    }
+
+    .vkard-wrapper {
+        grid-template-columns: 360px 1fr !important;
+        gap: 24px !important;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 1280px) and (min-width: 1025px) {
+    .vkard-wrapper {
+        grid-template-columns: 340px 1fr !important;
+        gap: 20px !important;
+    }
+}
+
+/* Tablet Layout (769px - 1024px) - 2 Columns */
+@media (max-width: 1024px) and (min-width: 769px) {
+    body.portfolio-body {
+        padding: 18px 18px 44px !important;
+    }
+
+    .vkard-wrapper {
+        grid-template-columns: 320px 1fr !important;
+        gap: 18px !important;
+        align-items: stretch;
+    }
+}
+
+/* Mobile Layout (<= 768px) */
+@media (max-width: 768px) {
+    body.portfolio-body {
+        padding: 12px 12px 36px !important;
+    }
+
+    .vkard-wrapper {
+        grid-template-columns: 100% !important;
+        gap: 14px !important;
+    }
+
+    .vkard-modal-box,
+    .vkard-modal-sheet {
+        max-height: 90dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Prevent iOS Safari auto-zoom when focusing form fields */
+    .vkard-modal-box input,
+    .vkard-modal-box textarea {
+        font-size: 16px !important;
+    }
+
+    .vkard-cobalt-footer {
+        margin: 18px auto 12px !important;
+    }
+}
+
+/* Small Mobile (<= 480px) */
+@media (max-width: 480px) {
+    body.portfolio-body {
+        padding: 10px 10px 30px !important;
+    }
+
+    .vkard-name {
+        font-size: clamp(18px, 5vw, 20px) !important;
+        padding: 0 12px !important;
+    }
+
+    .vkard-hours-card {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px 16px !important;
+    }
+
+    .vkard-review-top-row,
+    .vkard-review-action-pill {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .vkard-actions-card {
+        padding: 18px 14px !important;
+    }
+
+    .vkard-share-card {
+        padding: 16px 14px !important;
+    }
+
+    .vkard-popup-service-card {
+        flex-direction: column !important;
+    }
+
+    .vkard-popup-srv-img-wrap {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 150px !important;
+    }
+
+    .vkard-popup-srv-desc {
+        -webkit-line-clamp: unset !important;
+    }
+}
+
+/* Narrow Mobile (<= 400px) */
+@media (max-width: 400px) {
+    .vkard-brand-logo-pill {
+        top: 10px !important;
+        left: 10px !important;
+        max-width: calc(100% - 108px);
+    }
+
+    .vkard-brand-logo-pill span {
+        max-width: 110px !important;
+    }
+
+    .vkard-banner-share-btn {
+        top: 10px !important;
+        right: 10px !important;
+        padding: 6px 11px !important;
+    }
+
+    .vkard-share-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+/* Extra Small Mobile (<= 380px) */
+@media (max-width: 380px) {
+    .vkard-apps-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 14px 6px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    body.portfolio-body {
+        padding: 8px 8px 24px !important;
+    }
+}
+
+/* Dynamic Theme Adaptive Executive Footer */
+.vkard-cobalt-footer {
+    background-color: #070B16 !important;
+    background-image:
+        radial-gradient(circle at 50% -15%, var(--p-primary, #2563EB) 0%, var(--p-grad-mid, #1D4ED8) 35%, #0F172A 75%, #050814 100%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 2px, transparent 2px, transparent 10px) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 24px 65px rgba(2, 6, 23, 0.7), 0 0 45px rgba(0, 0, 0, 0.4) !important;
+}
+
+.vkard-cobalt-glow-radial {
+    background: radial-gradient(circle, var(--p-primary, rgba(59, 130, 246, 0.35)) 0%, transparent 70%) !important;
+    opacity: 0.35;
+}
