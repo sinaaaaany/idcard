@@ -271,7 +271,7 @@ function openShareModal() {
         const xBtn = document.getElementById('shareChannelX');
 
         if (waBtn) waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
-        if (smsBtn) smsBtn.href = `sms:${p.phone || '+916238973300'}?body=${encodeURIComponent(connectMessage)}`;
+        if (smsBtn) smsBtn.href = `sms:?body=${encodeURIComponent(shareMessage)}`;
         if (emailBtn) emailBtn.href = `mailto:?subject=${encodeURIComponent('Digital Portfolio - ' + p.name)}&body=${encodeURIComponent(shareMessage)}`;
         if (tgBtn) tgBtn.href = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareMessage)}`;
         if (liBtn) liBtn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`;
@@ -397,7 +397,7 @@ function setQrMode(mode) {
             qrDownload.download = 'Mumajjad-Sinan-EK-Contact-QR.png';
         }
         if (qrUrlDisplay) {
-            qrUrlDisplay.textContent = `${p.phone || '+916238973300'} • ${p.email || 'mumajjadsinan2@gmail.com'}`;
+            qrUrlDisplay.textContent = p.email || 'mumajjadsinan2@gmail.com';
         }
         if (btnContact) {
             btnContact.style.background = 'var(--p-primary, #13159f)';
@@ -682,13 +682,12 @@ function submitAppointmentForm(e) {
     ].filter(Boolean).join('\n');
 
     if (successAlert) {
-        successAlert.textContent = 'Consultation request ready! Redirecting to WhatsApp...';
+        successAlert.textContent = 'Consultation request ready! Opening email client...';
         successAlert.style.display = 'block';
     }
 
-    if (p.whatsapp) {
-        window.open(`https://wa.me/${p.whatsapp}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
-    }
+    const mailSubject = `Consultation Request from ${visitorName}`;
+    window.location.href = `mailto:${p.email || 'mumajjadsinan2@gmail.com'}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(waText)}`;
 
     form.reset();
     showGlobalToast('Consultation request prepared!');

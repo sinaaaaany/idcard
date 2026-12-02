@@ -8,7 +8,7 @@
     --p-primary: #13159f !important;
     --p-secondary: #64748B !important;
     --p-accent: #040684 !important;
-    --p-bg: #f1f5f9 !important;
+    --p-bg: #000000 !important;
     --p-card-bg: #ffffff !important;
     --p-text: #0F172A !important;
     --p-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
@@ -17,11 +17,18 @@
     --p-grad-end: #040684 !important;
 }
 
-/* Prevent horizontal overflow and ensure grid children shrink safely */
+/* Full Black Page Background & Prevent Horizontal Overflow */
 html,
 body.portfolio-body {
     max-width: 100%;
     overflow-x: hidden;
+    background-color: #000000 !important;
+    background-image: none !important;
+}
+
+.vkard-card {
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7) !important;
 }
 
 .vkard-top-bar,
@@ -233,4 +240,160 @@ body.portfolio-body {
 .vkard-cobalt-glow-radial {
     background: radial-gradient(circle, var(--p-primary, rgba(59, 130, 246, 0.35)) 0%, transparent 70%) !important;
     opacity: 0.35;
+}
+
+/* ==========================================================================
+   CONTACT ME FOR MORE CARD
+   ========================================================================== */
+.vkard-connect-more-card {
+    padding: 22px 20px;
+}
+
+.vkard-connect-more-box {
+    background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 100%);
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.vkard-connect-more-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.vkard-connect-more-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--p-primary) 0%, var(--p-accent) 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(19, 21, 159, 0.25);
+}
+
+.vkard-connect-more-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.25;
+}
+
+.vkard-connect-more-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.vkard-connect-more-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #334155;
+    margin: 0 0 14px;
+}
+
+.vkard-connect-more-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.vkard-connect-info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1E293B;
+    word-break: break-word;
+}
+
+.vkard-connect-info-row i {
+    width: 16px;
+    text-align: center;
+    color: var(--p-primary);
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.vkard-connect-info-row a {
+    color: var(--p-primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.vkard-connect-info-row a:hover {
+    text-decoration: underline;
+}
+
+.vkard-connect-more-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.vkard-connect-more-chips .vkard-tag {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+}
+
+.vkard-connect-more-chips .vkard-tag i {
+    color: var(--p-primary);
+    font-size: 11px;
+}
+
+.vkard-connect-more-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.vkard-connect-email-btn {
+    width: 100%;
+    padding: 13.5px 18px;
+    border-radius: 50px;
+    background: #0F172A;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, background 0.2s;
+}
+
+.vkard-connect-email-btn:hover {
+    transform: translateY(-2px);
+    background: #1E293B;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+}
+
+@media (max-width: 480px) {
+    .vkard-connect-more-card {
+        padding: 18px 14px;
+    }
+
+    .vkard-connect-more-box {
+        padding: 14px;
+    }
+
+    .vkard-connect-more-actions {
+        grid-template-columns: 1fr;
+    }
 }
